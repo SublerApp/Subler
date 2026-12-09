@@ -79,6 +79,10 @@ public struct TheTVDB : MetadataService {
 
         if filteredSeries.isEmpty == false {
             return filteredSeries
+        } else if let seriesID = Int(seriesName.trimmingCharacters(in: .whitespaces)), seriesID > 0 {
+            // No series matched the name exactly and the query is a number,
+            // so treat it as a TheTVDB series ID (e.g. "419429").
+            return [String(seriesID)]
         } else if let firstItemsID = series.first?.tvdb_id {
             return [firstItemsID]
         }
