@@ -117,14 +117,12 @@ class PrefsWindowController: NSWindowController, NSWindowDelegate {
         }
     }
 
-    var currentView: NSView? {
-        window?.contentView?.subviews.first
-    }
-
     private func selectItem(_ item: NSToolbarItem, animate: Bool) {
         guard let window, let contentView = window.contentView else { return }
 
         let newView = view(for: item.itemIdentifier)
+
+        let currentView = contentView.subviews.first
         if newView == currentView {
             return
         }
