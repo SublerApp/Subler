@@ -143,6 +143,15 @@ final class Document: NSDocument {
         releaseSavePanel()
 
         docController?.startProgressReporting()
+
+        if Prefs.organizeAlternateGroups {
+            mp4.organizeAlternateGroups()
+            if Prefs.inferMediaCharacteristics {
+                mp4.inferTracksLanguages()
+                mp4.inferMediaCharacteristics()
+            }
+        }
+
         super.save(to: url, ofType: typeName, for: saveOperation, completionHandler: modifiedCompletionhandler)
     }
 
@@ -172,14 +181,6 @@ final class Document: NSDocument {
     override func writeSafely(to url: URL, ofType typeName: String, for saveOperation: NSDocument.SaveOperationType) throws {
         unblockUserInteraction()
         preventSleep()
-
-        if Prefs.organizeAlternateGroups {
-            mp4.organizeAlternateGroups()
-            if Prefs.inferMediaCharacteristics {
-                mp4.inferTracksLanguages()
-                mp4.inferMediaCharacteristics()
-            }
-        }
 
         defer {
             allowSleep()
