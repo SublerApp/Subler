@@ -248,7 +248,7 @@ public struct TVDBMovieExtendedRecord : Codable {
 //    public let tagOptions: [TVDBTagOption]
 //    public let trailers: [TVDBTrailer]
     public let translations: TVDBTranslationExtended?
-    public let year: String
+    public let year: String?
 }
 
 public struct TVDBEpisodeBaseRecord : Codable {
@@ -307,7 +307,7 @@ public struct TVDBEpisodeExtendedRecord : Codable {
 //    public let tagOptions: [TVDBTagOption]
 //    public let trailers: [TVDBTrailer]
     public let translations: TVDBTranslationExtended?
-    public let year: String
+    public let year: String?
 }
 
 public struct TVDBSeriesBaseRecord : Codable {
@@ -319,11 +319,11 @@ public struct TVDBSeriesBaseRecord : Codable {
     public let id: Int
     public let image: String
     public let isOrderRandomized: Bool
-    public let lastAired: String
+    public let lastAired: String?
     public let lastUpdated: String
     public let name: String
     public let nameTranslations: [String]
-    public let nextAired: String
+    public let nextAired: String?
     public let originalCountry: String
     public let originalLanguage: String
     public let overview: String?
@@ -356,12 +356,12 @@ public struct TVDBSeriesExtendedRecord : Codable {
     public let id: Int
     public let image: String?
     public let isOrderRandomized: Bool
-    public let lastAired: String
+    public let lastAired: String?
     public let lastUpdated: String
     public let name: String
     public let nameTranslations: [String]
     public let companies: [TVDBCompany]?
-    public let nextAired: String
+    public let nextAired: String?
     public let originalCountry: String
     public let originalLanguage: String
     public let originalNetwork: TVDBCompany?
@@ -378,7 +378,7 @@ public struct TVDBSeriesExtendedRecord : Codable {
 //    public let tags: [TVDBTagOptions]
 //    public let trailers: [TVDBTrailer]
     public let translations: TVDBTranslationExtended?
-    public let year: String
+    public let year: String?
 }
 
 final public class TheTVDBService {
