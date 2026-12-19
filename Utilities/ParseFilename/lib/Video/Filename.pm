@@ -392,6 +392,11 @@ sub _allnum2int {
 	my $mult = 'hundred|thousand|(?:m|b|tr)illion';
 	my $regex = "((?:(?:$single|$mult)(?:$single|$mult|\s|,|and|&)+)?(?:$single|$mult))";
 
+	# The prefix must start a word: "The Million" or "Ocean's Eleven" must not
+	# be read as an episode ("e") or season ("s") prefix followed by a number.
+	$prefix = "(?<![[:alnum:]'])$prefix" if defined $prefix;
+	$end = "(?<![[:alnum:]'])$end" if defined $end;
+
 	if ($] >= 5.010000) {
 		$str =~ s/$prefix\K\b$regex\b/&_num2int($1)/egis;
 		$str =~ s/$end\K\b$regex$/&_num2int($1)/egis if defined $end;
@@ -406,6 +411,11 @@ sub _allroman2int {
 	my ($str, $prefix, $end) = @_;
 
 	my $roman = '[MC]*[DC]*[CX]*[LX]*[XI]*[VI]*';
+
+	# As in _allnum2int: "Ocean's XI" has no "s" prefix.
+	$prefix = "(?<![[:alnum:]'])$prefix" if defined $prefix;
+	$end = "(?<![[:alnum:]'])$end" if defined $end;
+
 	if ($] >= 5.010000) {
 		$str =~ s/\b$prefix\K($roman)\b/roman2int($1)/egi;
 		$str =~ s/\b$end\K($roman)$/roman2int($1)/egi if defined $end;
