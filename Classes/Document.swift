@@ -186,6 +186,7 @@ final class Document: NSDocument {
             allowSleep()
             optimize = false
             options = [:]
+            cancelled = false
         }
 
         switch saveOperation {
@@ -204,8 +205,6 @@ final class Document: NSDocument {
             }
             mp4.optimize()
         }
-
-        cancelled = false
     }
 
     // MARK: Save panel

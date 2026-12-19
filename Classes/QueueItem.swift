@@ -325,7 +325,12 @@ import MP42Foundation
                 try mp4.update(options: attributes)
             } else {
                 // Write the new file to disk
-                try mp4.write(to: destURL, options: attributes)
+                do {
+                    try mp4.write(to: destURL, options: attributes)
+                } catch CocoaError.userCancelled {
+                    // Cancelled from the queue, MP42File removed the cut-short file
+                    return
+                }
             }
         }
 
