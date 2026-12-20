@@ -401,6 +401,7 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate, Trac
 
         let panel = NSSavePanel()
         panel.canSelectHiddenExtension = true
+        panel.directoryURL = doc.fileURL?.deletingLastPathComponent()
         panel.nameFieldStringValue = "\(fileName).\(track.trackId).\(track.language).\(ext)"
 
         panel.beginSheetModal(for: windowForSheet) { (response) in

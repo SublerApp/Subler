@@ -125,10 +125,13 @@
 	"ratings" : [
 	   { "media" : "Movie", "prefix" : "it-movie", 	"itunes-code" : "T", 	"itunes-value" : "100",  "description" : "T" },
 	   { "media" : "Movie", "prefix" : "it-movie", 	"itunes-code" : "VPA", 	"itunes-value" : "125",  "description" : "VPA" },
+	   { "media" : "Movie", "prefix" : "it-movie", 	"itunes-code" : "6+", 	"itunes-value" : "140",  "description" : "6+" },
 	   { "media" : "Movie", "prefix" : "it-movie", 	"itunes-code" : "VM10", "itunes-value" : "150",  "description" : "VM10" },
 	   { "media" : "Movie", "prefix" : "it-movie", 	"itunes-code" : "VM12", "itunes-value" : "200",  "description" : "VM12" },
 	   { "media" : "Movie", "prefix" : "it-movie", 	"itunes-code" : "VM14", "itunes-value" : "325",  "description" : "VM14" },
-	   { "media" : "Movie", "prefix" : "it-movie", 	"itunes-code" : "VM18", "itunes-value" : "400",  "description" : "VM18" }
+	   { "media" : "Movie", "prefix" : "it-movie", 	"itunes-code" : "14+", 	"itunes-value" : "325",  "description" : "14+" },
+	   { "media" : "Movie", "prefix" : "it-movie", 	"itunes-code" : "VM18", "itunes-value" : "400",  "description" : "VM18" },
+	   { "media" : "Movie", "prefix" : "it-movie", 	"itunes-code" : "18+", 	"itunes-value" : "400",  "description" : "18+" }
 	]
 },
 {
